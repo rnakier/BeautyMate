@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyMate — помощник по уходу</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">💄</div>
+                <div>
+                    <h1>BeautyMate</h1>
+                    <span>персональный помощник по уходу</span>
+                </div>
+            </div>
+            <button class="top-badge" id="todayBadge">Сегодня</button>
+        </header>
+
+        <section class="hero" id="home">
+            <div>
+                <h2>Уход за кожей без путаницы</h2>
+                <p>Выберите тип кожи, отметьте проблемы, ведите косметичку и выполняйте ежедневный чек-лист ухода. Все данные сохраняются прямо в браузере.</p>
+                <div class="hero-buttons">
+                    <a href="#profile"><button class="btn secondary">Заполнить профиль</button></a>
+                    <a href="#checklist"><button class="btn">Открыть чек-лист</button></a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="face">🧴✨</div>
+                <h3>Мини-приложение</h3>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="card" id="profile">
+                <h3>Профиль пользователя</h3>
+                <p class="subtitle">Укажите тип кожи и основные проблемы. По этим данным сайт покажет подходящий уход.</p>
+
+                <label for="skinType">Тип кожи</label>
+                <select id="skinType">
+                    <option value="dry">Сухая</option>
+                    <option value="oily">Жирная</option>
+                    <option value="combo">Комбинированная</option>
+                    <option value="sensitive">Чувствительная</option>
+                </select>
+
+                <label>Проблемы кожи</label>
+                <div class="chips" id="problemChips">
+                    <label class="chip"><input type="checkbox" value="acne"><span>Акне</span></label>
+                    <label class="chip"><input type="checkbox" value="redness"><span>Покраснения</span></label>
+                    <label class="chip"><input type="checkbox" value="shine"><span>Жирный блеск</span></label>
+                    <label class="chip"><input type="checkbox" value="dryness"><span>Сухость</span></label>
+                    <label class="chip"><input type="checkbox" value="pores"><span>Поры</span></label>
+                    <label class="chip"><input type="checkbox" value="dull"><span>Тусклый тон</span></label>
+                </div>
+
+                <button class="btn" id="saveProfileBtn">Сохранить профиль</button>
+                <div class="profile-result" id="profileResult">Профиль пока не сохранён.</div>
+                <p class="mini-warning">Это учебное приложение, а не медицинская консультация. При сильных проблемах с кожей лучше обратиться к специалисту.</p>
+            </div>
+
+            <div class="card" id="checklist">
+                <h3>Ежедневный чек-лист</h3>
+                <p class="subtitle">Отмечайте утренний и вечерний уход. Прогресс сохраняется для текущего дня.</p>
+
+                <div class="checklist-grid">
+                    <div class="routine">
+                        <h4>☀️ Утро</h4>
+                        <label class="task"><input type="checkbox" data-task="morning-clean"> Очищение</label>
+                        <label class="task"><input type="checkbox" data-task="morning-toner"> Тоник</label>
+                        <label class="task"><input type="checkbox" data-task="morning-cream"> Крем</label>
+                        <label class="task"><input type="checkbox" data-task="morning-spf"> SPF</label>
+                    </div>
+                    <div class="routine">
+                        <h4>🌙 Вечер</h4>
+                        <label class="task"><input type="checkbox" data-task="evening-clean"> Демакияж/очищение</label>
+                        <label class="task"><input type="checkbox" data-task="evening-serum"> Сыворотка</label>
+                        <label class="task"><input type="checkbox" data-task="evening-cream"> Крем</label>
+                        <label class="task"><input type="checkbox" data-task="evening-note"> Записать реакцию</label>
+                    </div>
+                </div>
+
+                <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+                <div class="progress-text" id="progressText">Выполнено 0 из 8 шагов</div>
+                <button class="btn small secondary" id="resetChecklistBtn" style="margin-top: 12px;">Сбросить день</button>
+            </div>
+        </section>
+
+        <div class="section-title" id="care">
+            <h2>Подбор ухода</h2>
+            <button class="btn small" id="updateCareBtn">Обновить рекомендации</button>
+        </div>
+        <div class="recommendations" id="recommendations"></div>
+
+        <section class="card" id="bag" style="margin-top: 22px;">
+            <h3>Косметичка</h3>
+            <p class="subtitle">Добавьте свои средства и дату открытия. Приложение покажет, когда продукт пора заменить.</p>
+
+            <div class="cosmetic-form">
+                <div class="full-mobile">
+                    <label for="productName">Название средства</label>
+                    <input id="productName" type="text" placeholder="Например: крем с SPF">
+                </div>
+                <div>
+                    <label for="productType">Категория</label>
+                    <select id="productType">
+                        <option>Очищение</option>
+                        <option>Тоник</option>
+                        <option>Сыворотка</option>
+                        <option>Крем</option>
+                        <option>SPF</option>
+                        <option>Макияж</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="openDate">Дата открытия</label>
+                    <input id="openDate" type="date">
+                </div>
+                <div>
+                    <label for="months">Срок, мес.</label>
+                    <input id="months" type="number" min="1" max="36" value="6">
+                </div>
+                <button class="btn full-mobile" id="addProductBtn">Добавить</button>
+            </div>
+
+            <div class="product-list" id="productList"></div>
+        </section>
+
+        <section class="card" id="notes" style="margin-top: 22px;">
+            <h3>Заметки о коже</h3>
+            <p class="subtitle">Записывайте реакции: что подошло, что вызвало сухость, покраснение или раздражение.</p>
+            <textarea id="noteText" placeholder="Например: после новой сыворотки кожа стала более сухой..."></textarea>
+            <div class="note-actions">
+                <button class="btn" id="addNoteBtn">Сохранить заметку</button>
+                <button class="btn secondary" id="clearNotesBtn">Очистить заметки</button>
+            </div>
+            <div class="notes-list" id="notesList"></div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <a class="nav-link" href="#home">Главная</a>
+        <a class="nav-link" href="#profile">Профиль</a>
+        <a class="nav-link" href="#care">Уход</a>
+        <a class="nav-link" href="#bag">Косметичка</a>
+        <a class="nav-link" href="#notes">Заметки</a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
